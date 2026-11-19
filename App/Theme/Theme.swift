@@ -1,44 +1,51 @@
 import SwiftUI
 import YahpazDomain
 
+/// Each token can be overridden by an `app_config` color row keyed `field.<name>` or
+/// `command.<name>` (e.g. `field.accent`). Hairline and strong keep their opacity and
+/// follow their base color's row.
 enum FieldTheme {
-    static let page = Color(hex: 0xF6F8FA)
-    static let raised = Color(hex: 0xFFFFFF)
-    static let sunken = Color(hex: 0xEDF1F5)
-    static let textPrimary = Color(hex: 0x0F1B2D)
-    static let textSecondary = Color(hex: 0x445A73)
-    static let textMuted = Color(hex: 0x5B6F86)
-    static let textOnAccent = Color.white
-    static let accent = Color(hex: 0x1D4E89)
-    static let accentHover = Color(hex: 0x17416E)
-    static let accentSubtle = Color(hex: 0xEDF4FB)
-    static let hairline = Color(hex: 0x0F1B2D).opacity(0.12)
-    static let strong = Color(hex: 0x0F1B2D).opacity(0.55)
-    static let done = Color(hex: 0x2E7D5B)
-    static let doneTint = Color(hex: 0xE3F1EA)
-    static let doneOnTint = Color(hex: 0x215C43)
-    static let alert = Color(hex: 0xB3382F)
-    static let alertTint = Color(hex: 0xF9E9E7)
-    static let alertOnTint = Color(hex: 0x93291F)
-    static let partial = Color(hex: 0xB07C24)
-    static let partialTint = Color(hex: 0xF7EEDC)
-    static let partialOnTint = Color(hex: 0x7A5410)
-    static let pending = Color(hex: 0x1D4E89)
-    static let draft = Color(hex: 0x5B6F86)
+    static var page: Color { remote("field.page", 0xF6F8FA) }
+    static var raised: Color { remote("field.raised", 0xFFFFFF) }
+    static var sunken: Color { remote("field.sunken", 0xEDF1F5) }
+    static var textPrimary: Color { remote("field.textPrimary", 0x0F1B2D) }
+    static var textSecondary: Color { remote("field.textSecondary", 0x445A73) }
+    static var textMuted: Color { remote("field.textMuted", 0x5B6F86) }
+    static var textOnAccent: Color { remote("field.textOnAccent", 0xFFFFFF) }
+    static var accent: Color { remote("field.accent", 0x1D4E89) }
+    static var accentHover: Color { remote("field.accentHover", 0x17416E) }
+    static var accentSubtle: Color { remote("field.accentSubtle", 0xEDF4FB) }
+    static var hairline: Color { remote("field.textPrimary", 0x0F1B2D).opacity(0.12) }
+    static var strong: Color { remote("field.textPrimary", 0x0F1B2D).opacity(0.55) }
+    static var done: Color { remote("field.done", 0x2E7D5B) }
+    static var doneTint: Color { remote("field.doneTint", 0xE3F1EA) }
+    static var doneOnTint: Color { remote("field.doneOnTint", 0x215C43) }
+    static var alert: Color { remote("field.alert", 0xB3382F) }
+    static var alertTint: Color { remote("field.alertTint", 0xF9E9E7) }
+    static var alertOnTint: Color { remote("field.alertOnTint", 0x93291F) }
+    static var partial: Color { remote("field.partial", 0xB07C24) }
+    static var partialTint: Color { remote("field.partialTint", 0xF7EEDC) }
+    static var partialOnTint: Color { remote("field.partialOnTint", 0x7A5410) }
+    static var pending: Color { remote("field.pending", 0x1D4E89) }
+    static var draft: Color { remote("field.draft", 0x5B6F86) }
 }
 
 enum CommandTheme {
-    static let page = Color(hex: 0x182A47)
-    static let raised = Color(hex: 0x213656)
-    static let sunken = Color(hex: 0x122036)
-    static let overlay = Color(hex: 0x2A4168)
-    static let textPrimary = Color(hex: 0xF2F6FA)
-    static let textSecondary = Color(hex: 0xC3CEDC)
-    static let textMuted = Color(hex: 0x9FB0C4)
-    static let accent = Color(hex: 0x8FBCEB)
-    static let accentFill = Color(hex: 0x2E6CB4)
-    static let hairline = Color(hex: 0xF2F6FA).opacity(0.15)
-    static let strong = Color(hex: 0xF2F6FA).opacity(0.45)
+    static var page: Color { remote("command.page", 0x182A47) }
+    static var raised: Color { remote("command.raised", 0x213656) }
+    static var sunken: Color { remote("command.sunken", 0x122036) }
+    static var overlay: Color { remote("command.overlay", 0x2A4168) }
+    static var textPrimary: Color { remote("command.textPrimary", 0xF2F6FA) }
+    static var textSecondary: Color { remote("command.textSecondary", 0xC3CEDC) }
+    static var textMuted: Color { remote("command.textMuted", 0x9FB0C4) }
+    static var accent: Color { remote("command.accent", 0x8FBCEB) }
+    static var accentFill: Color { remote("command.accentFill", 0x2E6CB4) }
+    static var hairline: Color { remote("command.textPrimary", 0xF2F6FA).opacity(0.15) }
+    static var strong: Color { remote("command.textPrimary", 0xF2F6FA).opacity(0.45) }
+}
+
+private func remote(_ token: String, _ fallback: UInt32) -> Color {
+    Color(hex: RemoteConfig.current.color(token, default: fallback))
 }
 
 /// PostScript names, not family names. CoreText resolves a family for SwiftUI `Text`, but

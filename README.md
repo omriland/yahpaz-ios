@@ -26,6 +26,34 @@ installed build is below `minBuild`, the app shows only the update screen, whose
 the app is live**; until then the button opens the App Store app. Raise `minBuild` only when
 the App Store already serves that build.
 
+**Optional updates.** Same file: when `latestBuild` is above the installed build (and the
+installed build still meets `minBuild`), a strip at the top offers עדכון גרסה / לא עכשיו.
+`softMessageHe` sets its text. לא עכשיו hides it until a higher `latestBuild` is published.
+
+## Remote config (texts, colors, switches)
+
+Changed without a new build, in the Supabase table editor: table `app_config` (migration
+`op-yh-26/supabase/migrations/20261119120000_app_config.sql`). The app reads it while the
+launch spinner shows (2 s cap, then the cached copy) and applies it from the **next cold
+start**; a change never repaints a screen someone is using.
+
+| kind | key | value |
+|---|---|---|
+| `text` | The Hebrew text exactly as the app shows it, e.g. `לפינוי צירים` | `"new text"` |
+| `color` | `field.<token>` or `command.<token>` from `App/Theme/Theme.swift`, e.g. `field.accent` | `"#1D4E89"` |
+| `flag` | `tab.mine`, `tab.my_shifts`, `tab.contacts`, `tab.events`, `tab.shifts`, `tab.map`, `tab.reports`, `tab.users`, `feature.feedback`, `feature.plateScan` | `false` hides it |
+
+`platform` is `all`, `ios` or `android` (Android does not read the table yet). Every flag is
+on without a row, so the build App Review sees is the whole app. A bad value is ignored.
+
+Text routing: `Text("...")`, `Text(string)` and `Button("...")` go through `remoteText`
+(`App/API/RemoteConfigStore.swift`). Text built from data (a name, a count) only matches its
+final wording, and SwiftUI-formatted interpolations (dates) are not overridable.
+
+Apple limits (guideline 2.5.2 and 2.3.1): this changes data that existing screens read and
+never downloads code. Use flags to switch off something that shipped, not to reveal a feature
+App Review did not see.
+
 ## Build
 
 Requires Xcode 16+ / iOS 17+.

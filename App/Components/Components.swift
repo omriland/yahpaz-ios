@@ -18,7 +18,7 @@ struct StampChip: View {
                 RoundedRectangle(cornerRadius: 3, style: .continuous)
                     .stroke(stamp.tone.ink.opacity(0.25), lineWidth: 1)
             )
-            .accessibilityLabel(stamp.label)
+            .accessibilityLabel(remoteText(stamp.label))
     }
 }
 
@@ -68,7 +68,7 @@ struct PrimaryButton: View {
         }
         .disabled(!enabled || busy)
         .buttonStyle(.plain)
-        .accessibilityLabel(title)
+        .accessibilityLabel(remoteText(title))
     }
 }
 
@@ -476,7 +476,7 @@ struct FormCheckbox: View {
         }
         .buttonStyle(.plain)
         .disabled(!enabled)
-        .accessibilityLabel(label)
+        .accessibilityLabel(remoteText(label))
         .accessibilityAddTraits(checked ? [.isSelected] : [])
     }
 }

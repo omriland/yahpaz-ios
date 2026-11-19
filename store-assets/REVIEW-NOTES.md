@@ -22,12 +22,14 @@ Account deletion: members can delete their account in the app under עוד (More
 
 Permissions: the camera is used only to read a licence plate in the event report; the microphone only for the optional voice note in the feedback form. The app does not use location and has no background modes.
 
+On launch the app reads display settings from our own server: wording, colors, and on/off switches for screens that are already in this build. It never downloads or runs code. It also checks for a newer version and offers the App Store page.
+
 Help: https://yahpz.com/support. Privacy policy: https://yahpz.com/privacy.
 
 The interface is Hebrew only, right to left. Encryption: HTTPS only (ITSAppUsesNonExemptEncryption = false).
 ```
 
-Length: 2,586 characters (the field allows 4,000). Build 1.0.2 (18), 03.11.2026: account deletion added, Contacts item corrected.
+Length: 2,829 characters (the field allows 4,000). Build 1.0.2 (19), 19.11.2026: remote display settings and the optional-update prompt added. Build 18, 03.11.2026: account deletion added, Contacts item corrected.
 
 The notes point to `https://yahpz.com/support`, which goes **live with the op-yh-26 deploy**.
 Do not submit before that page loads logged out.

@@ -65,6 +65,7 @@ final class AppModel: ObservableObject {
 
     @Published var booting = true
     @Published var forceUpdate: ForceUpdateRequired?
+    @Published var softUpdate: SoftUpdateOffer?
     @Published var userId: String?
     @Published var profile: ProfileRecord?
     @Published var roles: [String] = []
@@ -131,7 +132,11 @@ final class AppModel: ObservableObject {
 
     func bootstrap() async {
         booting = true
-        if let force = await checkForceUpdate(currentBuild: installedBuildNumber()) {
+        async let config: Void = RemoteConfig.load()
+        let update = await checkAppUpdate(currentBuild: installedBuildNumber())
+        await config
+        softUpdate = update.soft
+        if let force = update.force {
             forceUpdate = force
             booting = false
             await reportSessionIfDue()
@@ -150,9 +155,14 @@ final class AppModel: ObservableObject {
     func onForeground() {
         Task {
             await reportSessionIfDue()
-            if let force = await checkForceUpdate(currentBuild: installedBuildNumber()), forceUpdate == nil {
+            let update = await checkAppUpdate(currentBuild: installedBuildNumber())
+            if let force = update.force, forceUpdate == nil {
                 forceUpdate = force
             }
+            if forceUpdate == nil, softUpdate == nil {
+                softUpdate = update.soft
+            }
+            await RemoteConfig.refreshCache()
         }
     }
 
@@ -918,6 +928,14 @@ final class AppModel: ObservableObject {
 
     func hideFeedbackUntilRefresh() {
         feedbackHiddenUntilRefresh = true
+    }
+
+    /// "לא עכשיו": hides the prompt until a build newer than this one is published.
+    func dismissSoftUpdate() {
+        if let offer = softUpdate {
+            rememberSoftUpdateDismissed(build: offer.latestBuild)
+        }
+        softUpdate = nil
     }
 
     func submitUserFeedback(

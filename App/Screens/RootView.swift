@@ -14,6 +14,9 @@ struct RootView: View {
                 if app.isSignedIn && (app.impersonating || app.previewRole != nil) {
                     ViewAsBanner()
                 }
+                if let offer = app.softUpdate, !app.booting, app.forceUpdate == nil {
+                    SoftUpdateBanner(offer: offer) { app.dismissSoftUpdate() }
+                }
                 ZStack(alignment: .bottomTrailing) {
                     content
                     if showFeedbackFab {
@@ -75,7 +78,8 @@ struct RootView: View {
     }
 
     private var showFeedbackFab: Bool {
-        app.isSignedIn
+        remoteFlag("feature.feedback")
+            && app.isSignedIn
             && app.forceUpdate == nil
             && !app.privacyOpen
             && !trackBlocking
@@ -136,7 +140,7 @@ struct RootView: View {
     }
 
     private var navEntries: [MobileNavEntry] {
-        mobileNavEntries(app.roles)
+        applyNavFlags(mobileNavEntries(app.roles), config: RemoteConfig.current)
     }
 
     private var split: SplitMobileNav {
@@ -322,7 +326,7 @@ struct RootView: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(label)
+        .accessibilityLabel(remoteText(label))
         .accessibilityAddTraits(selected ? [.isSelected, .isButton] : .isButton)
     }
 
@@ -379,7 +383,7 @@ private struct MoreListView: View {
                             .contentShape(Rectangle())
                         }
                         .buttonStyle(.plain)
-                        .accessibilityLabel(entry.label)
+                        .accessibilityLabel(remoteText(entry.label))
                         .accessibilityAddTraits(selected ? .isSelected : [])
                         Rectangle()
                             .fill(FieldTheme.hairline)

@@ -344,22 +344,24 @@ struct FillView: View {
                                 .stroke(FieldTheme.strong, lineWidth: 1)
                         )
                 }
-                Button {
-                    plateScanOpen = true
-                } label: {
-                    HStack(spacing: 8) {
-                        Image(systemName: "camera")
-                        Text("סריקה ניסיונית")
-                            .font(TypeScale.bodyStrong)
+                if remoteFlag("feature.plateScan") {
+                    Button {
+                        plateScanOpen = true
+                    } label: {
+                        HStack(spacing: 8) {
+                            Image(systemName: "camera")
+                            Text("סריקה ניסיונית")
+                                .font(TypeScale.bodyStrong)
+                        }
+                        .foregroundStyle(FieldTheme.accent)
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 4, style: .continuous)
+                                .stroke(FieldTheme.strong, lineWidth: 1)
+                        )
                     }
-                    .foregroundStyle(FieldTheme.accent)
-                    .frame(maxWidth: .infinity, minHeight: 44)
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 4, style: .continuous)
-                            .stroke(FieldTheme.strong, lineWidth: 1)
-                    )
+                    .buttonStyle(.plain)
                 }
-                .buttonStyle(.plain)
                 if let error = errors.treatedPlates {
                     Text(error)
                         .font(TypeScale.caption)

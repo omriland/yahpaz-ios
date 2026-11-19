@@ -25,11 +25,38 @@ struct ForceUpdateView: View {
         }
     }
 
-    /// The app's App Store page from version.json, or the App Store app until that URL is set.
     private func openAppStore() {
-        let page = update.appStoreUrl.flatMap { $0.isEmpty ? nil : URL(string: $0) }
-        if let url = page ?? URL(string: "itms-apps://apps.apple.com") {
-            UIApplication.shared.open(url)
+        openAppStorePage(update.appStoreUrl)
+    }
+}
+
+/// Dismissible strip above the app when version.json has a `latestBuild` newer than this
+/// one. "לא עכשיו" hides it until a newer build than that is published.
+struct SoftUpdateBanner: View {
+    let offer: SoftUpdateOffer
+    let onDismiss: () -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(offer.messageHe)
+                .font(TypeScale.caption)
+                .foregroundStyle(FieldTheme.textPrimary)
+            HStack(spacing: 8) {
+                GhostButton(title: "עדכון גרסה") { openAppStorePage(offer.appStoreUrl) }
+                GhostButton(title: "לא עכשיו", action: onDismiss)
+            }
         }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 10)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(FieldTheme.accentSubtle)
+    }
+}
+
+/// The app's App Store page from version.json, or the App Store app until that URL is set.
+private func openAppStorePage(_ raw: String?) {
+    let page = raw.flatMap { $0.isEmpty ? nil : URL(string: $0) }
+    if let url = page ?? URL(string: "itms-apps://apps.apple.com") {
+        UIApplication.shared.open(url)
     }
 }

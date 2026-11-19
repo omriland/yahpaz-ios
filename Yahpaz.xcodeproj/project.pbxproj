@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		00E8BC6C2270157F47FF509C /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2574186A5FE0C909397F34D8 /* RootView.swift */; };
 		0110E9F5BBF3E7421F7BA38C /* IBMPlexSansHebrew-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 949406EE1DD844BB4AABCA09 /* IBMPlexSansHebrew-Bold.ttf */; };
+		048D04AF1F0652992C0A221C /* RemoteConfigStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = E79B5447E18D38014CA95613 /* RemoteConfigStore.swift */; };
 		071912806B9B8E476FE5DB2C /* FeedbackSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F6E4AA12F2E7B6D29986B65 /* FeedbackSheet.swift */; };
 		07C1B740A25EF587AE88BE1A /* ReportsCatalogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 261880ABE3C67A03BCA45DC7 /* ReportsCatalogView.swift */; };
 		089BA8ED9BA469B76F6FC4DF /* VehicleMark.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DC5D497AFF171BEF395253D /* VehicleMark.swift */; };
@@ -93,6 +94,7 @@
 		05D9B98FA1538F45EC77F482 /* MapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapView.swift; sourceTree = "<group>"; };
 		064A24A18518ADE910FAACB9 /* StoreScreenshots.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreScreenshots.swift; sourceTree = "<group>"; };
 		0EFE7E44232604A77B667971 /* WebKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WebKit.framework; path = System/Library/Frameworks/WebKit.framework; sourceTree = SDKROOT; };
+		0F2832BD0B04339F96CB82A4 /* yahpaz-ios */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "yahpaz-ios"; path = .; sourceTree = SOURCE_ROOT; };
 		0F6E4AA12F2E7B6D29986B65 /* FeedbackSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedbackSheet.swift; sourceTree = "<group>"; };
 		10C40E130BC5ED7B032B2794 /* ViewAsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewAsStore.swift; sourceTree = "<group>"; };
 		1323069FBE38F80122C6D25D /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
@@ -137,7 +139,6 @@
 		7A56FA3D960721E7D2DA0569 /* police-station-boundaries.geojson */ = {isa = PBXFileReference; path = "police-station-boundaries.geojson"; sourceTree = "<group>"; };
 		7F3BD471EBC82059ADF298CD /* AdminShellView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdminShellView.swift; sourceTree = "<group>"; };
 		847870FA1511E83F00BEDFED /* LocationTracker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationTracker.swift; sourceTree = "<group>"; };
-		0F2832BD0B04339F96CB82A4 /* yahpaz-ios */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "yahpaz-ios"; path = .; sourceTree = SOURCE_ROOT; };
 		86C837C249FC6D563CB9D756 /* EventFormView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventFormView.swift; sourceTree = "<group>"; };
 		8868B33715C1E400A912305E /* FillView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FillView.swift; sourceTree = "<group>"; };
 		8B727F7F5A952F99DC3F636D /* FullSweepTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FullSweepTests.swift; sourceTree = "<group>"; };
@@ -161,6 +162,7 @@
 		D4F73989167E600C672451F9 /* LiveTrackView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveTrackView.swift; sourceTree = "<group>"; };
 		D830E2203D41414812EA0ABD /* LocationPlacesField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationPlacesField.swift; sourceTree = "<group>"; };
 		D919019483ADDD7E809CCB8B /* TypingVisibilityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TypingVisibilityTests.swift; sourceTree = "<group>"; };
+		E79B5447E18D38014CA95613 /* RemoteConfigStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteConfigStore.swift; sourceTree = "<group>"; };
 		F3FA90F6D9D8BD2D071AAEFF /* ReportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReportView.swift; sourceTree = "<group>"; };
 		F505BD34F2858A4A8F306193 /* YahpazUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = YahpazUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		F5EB7730EA23456EE6951AFA /* FillDraftStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FillDraftStore.swift; sourceTree = "<group>"; };
@@ -348,6 +350,7 @@
 				F5EB7730EA23456EE6951AFA /* FillDraftStore.swift */,
 				5DD9F521F978C38639A5691B /* GooglePlaces.swift */,
 				2119B064EE20C7795B4CB807 /* Models.swift */,
+				E79B5447E18D38014CA95613 /* RemoteConfigStore.swift */,
 				542569188719ACA18FD8679B /* ShiftDraftStore.swift */,
 				40D97BF41BBE46BA9ED4056C /* TreatedPlateModels.swift */,
 				10C40E130BC5ED7B032B2794 /* ViewAsStore.swift */,
@@ -509,6 +512,7 @@
 				E773C966FC3AC1B5ED15F0FB /* PrivacyPolicyView.swift in Sources */,
 				986E66942C394796BD5B163A /* ProfileView.swift in Sources */,
 				56CEC53A1AAFC04D24551450 /* PushRegistration.swift in Sources */,
+				048D04AF1F0652992C0A221C /* RemoteConfigStore.swift in Sources */,
 				94B76984BF1D6C86BF5327D1 /* ReportView.swift in Sources */,
 				07C1B740A25EF587AE88BE1A /* ReportsCatalogView.swift in Sources */,
 				00E8BC6C2270157F47FF509C /* RootView.swift in Sources */,
@@ -639,7 +643,7 @@
 				CODE_SIGN_ENTITLEMENTS = App/Yahpaz.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 18;
+				CURRENT_PROJECT_VERSION = 19;
 				DEVELOPMENT_TEAM = 477WWCHXU7;
 				INFOPLIST_FILE = App/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "אבן דרך";
@@ -731,7 +735,7 @@
 				CODE_SIGN_ENTITLEMENTS = "App/Yahpaz-Debug.entitlements";
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 18;
+				CURRENT_PROJECT_VERSION = 19;
 				DEVELOPMENT_TEAM = 477WWCHXU7;
 				INFOPLIST_FILE = App/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "אבן דרך";
